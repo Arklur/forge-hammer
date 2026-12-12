@@ -1909,6 +1909,7 @@
   "Settings.ShowOwnPartMinView.Desc": "Verstecke Spalten für eigene Eingaben",
   "Settings.ShowOwnPartOnAllGBs.Desc": "Diese Ansicht für LG von Anderen nutzen",
   "Settings.ShowOwnPartOnAllGBs.Title": "LG Kosten immer aktualisieren",
+  "Settings.ShowOwnPartTotals.Desc": "Laufende Summe des Eigenanteils anzeigen",
   "Settings.ShowPlayersMotivation.Desc": "Sollen die Aktivitäten aus der Ereignisliste erfasst werden?<br><br><em>Bitte Spiel anschließend neu laden</em>",
   "Settings.ShowPlayersMotivation.Title": "Moppel Aktivitäten aufzeichnen",
   "Settings.ShowPotions.Desc": "Zeigt ein Icon in der rechten oberen Ecke, dass den Timer für den aktiven Trank mit der kürzesten Laufzeit ausgibt und das eine Inventarliste der Tränke anzeigt, wenn man mit der Maus darauf zeigt. (De)Aktivierung dieser Funktion entfernt/zeigt das Icon unter Umständen nicht sofort - warten oder neu laden.",

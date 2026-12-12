@@ -17,7 +17,7 @@
 
 ### Bugfixes
 - **City Overview**: Buildings that were placed on new expansion were not visible
-- **GB Claclulator**: The copper blueprint rewards were missing on Beta
+- **GB Calculator**: The copper blueprint rewards were missing on Beta
 
 ---
 

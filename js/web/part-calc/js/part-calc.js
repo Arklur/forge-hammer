@@ -950,14 +950,15 @@ let Parts = {
 		let medalsEnabled = (FH.Storage.getItem('OwnPartShowMedals') ?? 'true') === 'true';
 		let printsEnabled = (FH.Storage.getItem('OwnPartShowBP') ?? 'true') === 'true';
 		let minView = (FH.Storage.getItem('OwnPartMinView') ?? 'false') === 'true';
+		let showTotal = (FH.Storage.getItem('OwnPartTotals') ?? 'false') === 'true';
 
 		h.push(`<table id="OwnPartTable" class="foe-table text-smaller slim">
 			<thead>
 			<tr>
-				<th class="text-smaller">${FH.t('Boxes.OwnpartCalculator.Order')}</th>
+				<th></th>
 				<th class="text-center"><span class="forgepoints" title="${FH.HTML.Tooltip(FH.t('Boxes.OwnpartCalculator.Deposit'))}"></th>
 				<th class="text-center"><span class="forgepointsDone" title="${FH.t('Boxes.OwnpartCalculator.Done')}"></span></th>`);
-					if (printsEnabled) h.push(`<th class="text-center"><span class="blueprint" title="${FH.HTML.Tooltip(FH.t('Boxes.OwnpartCalculator.BPs'))}"></span></th>`);
+					if (printsEnabled) h.push(`<th class="text-center" style="width:31px"><span class="blueprint" title="${FH.HTML.Tooltip(FH.t('Boxes.OwnpartCalculator.BPs'))}"></span></th>`);
 					if (medalsEnabled) h.push(`<th class="text-center"><span class="medal" title="${FH.HTML.Tooltip(FH.t('Boxes.OwnpartCalculator.Meds'))}"></span></th>`);
 					if (!minView) h.push(`<th class="text-center"><span class="forgepoints" title="${FH.t('Boxes.OwnpartCalculator.Ext')}"></span></th>`);
 					if (!minView) h.push(`<th class="text-center"><span class="arcBonus" title="${FH.t('Boxes.OwnpartCalculator.Arc')}"></span></th>`);
@@ -968,7 +969,7 @@ let Parts = {
 		let IncludeStart = FH.Storage.getItem('OwnPartIncludeStart') != 'false';
 		let opt = (platz, gesamt)=>{
 			let ret = `<strong class="${PlayerID==FH.Player.ID ? "copy-fp clickable":""}" data-copy="${platz}">${FH.HTML.Format(platz)}</strong>`;
-			if (gesamt > platz) {
+			if (showTotal && gesamt > platz) {
 				ret += ` <small class="${IncludeStart || PlayerID!=FH.Player.ID ? "":"copy-fp clickable"}" data-copy="${gesamt}">(=${FH.HTML.Format(gesamt)})</small>`;
 			}
 			return ret;
@@ -2039,6 +2040,7 @@ let Parts = {
 			showMedals = FH.Storage.getItem('OwnPartShowMedals') || 'true',
 			showPrints = FH.Storage.getItem('OwnPartShowBP') || 'true',
 			minView = FH.Storage.getItem('OwnPartMinView') || 'false',
+			showTotal = FH.Storage.getItem('OwnPartTotals') || 'false',
 			autoOpen = FH.Storage.getItem('OwnPartAutoOpen') || 'false',
 			includeStart = FH.Storage.getItem('OwnPartIncludeStart') || 'true',
 			arcPerConversation = FH.Storage.getItem('OwnPartArcPerConversation') || 'false';
@@ -2080,6 +2082,7 @@ let Parts = {
 				<input type="checkbox" id="showmedals" class="showmedals game-cursor" ${((showMedals == 'true') ? 'checked' : '')}> <label for="showmedals">${FH.t('Settings.ShowOwnPartMedals.Desc')}</label><br>
 				<input type="checkbox" id="showprints" class="showprints game-cursor" ${((showPrints == 'true') ? 'checked' : '')}> <label for="showprints">${FH.t('Settings.ShowOwnPartBP.Desc')}</label><br>
 				<input type="checkbox" id="minview" class="minview game-cursor" ${((minView == 'true') ? 'checked' : '')}> <label for="minview">${FH.t('Settings.ShowOwnPartMinView.Desc')}</label><br>
+				<input type="checkbox" id="showtotal" class="showtotal game-cursor" ${((showTotal == 'true') ? 'checked' : '')}> <label for="showtotal">${FH.t('Settings.ShowOwnPartTotals.Desc')}</label><br>
 				<input id="copyformatpergb" class="copyformatpergb game-cursor" ${(Parts.CopyFormatPerGB ? 'checked' : '')} type="checkbox"> <label for="copyformatpergb">${FH.t('Boxes.OwnpartCalculator.CopyFormatPerGB')}</label><br>
 				<input type="checkbox" id="includeStart" class="includeStart game-cursor" ${((includeStart == 'true') ? 'checked' : '')}> <label for="includeStart">${FH.t('Settings.ShowOwnPartIncludeStart.Desc')}</label><br>
 				<input type="checkbox" id="arcPerConversation" class="arcPerConversation game-cursor" ${((arcPerConversation == 'true') ? 'checked' : '')}> <label for="arcPerConversation">${FH.t('Boxes.Calculator.ForderBonusPerConversation')}</label>
@@ -2164,6 +2167,9 @@ let Parts = {
 		if ($("#minview").is(':not(:checked)'))
 			minView = false;
 		FH.Storage.setItem('OwnPartMinView',minView);
+
+		let showTotal = $("#showtotal").is(':checked');
+		FH.Storage.setItem('OwnPartTotals', showTotal);
 		
 		let autoOpen = true;
 		if ($("#autoOpen").is(':not(:checked)'))
